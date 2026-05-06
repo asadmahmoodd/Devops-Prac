@@ -1,52 +1,133 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import './App.css';
 
 function App() {
+  const [typedText, setTypedText] = useState('');
+  const fullText = '> system init --core\n> establishing connection...\n> [OK] node cluster online\n> deploy --target prod\n> deploying...';
+
+  useEffect(() => {
+    let i = 0;
+    const typingInterval = setInterval(() => {
+      if (i < fullText.length) {
+        setTypedText(fullText.substring(0, i + 1));
+        i++;
+      } else {
+        clearInterval(typingInterval);
+      }
+    }, 50);
+    return () => clearInterval(typingInterval);
+  }, []);
+
   return (
-    <>
-      <div className="orb orb-1"></div>
-      <div className="orb orb-2"></div>
+    <div className="app-wrapper">
+      <div className="grid-bg"></div>
       
+      <nav className="navbar">
+        <div className="logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" strokeWidth="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <span>Nexus<span className="text-primary">Ops</span></span>
+        </div>
+        <div className="nav-links">
+          <a href="#features">Features</a>
+          <a href="#docs">Docs</a>
+          <a href="#pricing">Pricing</a>
+        </div>
+        <button className="btn btn-outline">Login</button>
+      </nav>
+
       <div className="container">
         <header className="hero">
-          <div className="badge">🚀 Next-Gen Platform</div>
-          <h1 className="title">Elevate Your DevOps Practice</h1>
-          <p className="subtitle">
-            Streamline your deployment pipeline, monitor infrastructure, and scale your applications with our modern, intuitive toolset designed for high-performance teams.
-          </p>
-          <div className="actions">
-            <button className="btn btn-primary">Get Started</button>
-            <button className="btn btn-secondary">View Documentation</button>
+          <div className="hero-content">
+            <div className="badge pulse-badge">
+              <span className="dot"></span> System Online
+            </div>
+            <h1 className="title">Deploy faster.<br/><span className="gradient-text">Scale infinitely.</span></h1>
+            <p className="subtitle">
+              The next-generation DevOps orchestration platform. Automate your pipelines, monitor real-time telemetry, and ship code with zero downtime.
+            </p>
+            <div className="actions">
+              <button className="btn btn-primary glow-btn">Start Free Trial</button>
+              <button className="btn btn-secondary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Watch Demo
+              </button>
+            </div>
+          </div>
+          
+          <div className="hero-visual">
+            <div className="terminal">
+              <div className="terminal-header">
+                <div className="mac-btn close"></div>
+                <div className="mac-btn minimize"></div>
+                <div className="mac-btn maximize"></div>
+                <span className="terminal-title">bash - admin@nexus</span>
+              </div>
+              <div className="terminal-body">
+                {typedText.split('\n').map((line, idx) => (
+                  <div key={idx} className={line.includes('[OK]') ? 'text-success' : ''}>
+                    {line}
+                  </div>
+                ))}
+                <span className="cursor">_</span>
+              </div>
+            </div>
           </div>
         </header>
 
-        <section className="features">
-          <div className="card">
-            <div className="card-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+        <section className="integrations">
+          <p>INTEGRATES SEAMLESSLY WITH</p>
+          <div className="marquee">
+            <div className="marquee-content">
+              <span>Docker</span><span>Kubernetes</span><span>AWS</span><span>Terraform</span><span>GitHub</span><span>GitLab</span><span>Datadog</span>
+              <span>Docker</span><span>Kubernetes</span><span>AWS</span><span>Terraform</span><span>GitHub</span><span>GitLab</span><span>Datadog</span>
             </div>
-            <h3>Microservices Ready</h3>
-            <p>Built from the ground up to support complex microservice architectures with built-in service discovery and routing.</p>
+          </div>
+        </section>
+
+        <section className="bento-grid" id="features">
+          <div className="bento-item main-feature">
+            <div className="bento-content">
+              <h3>Global Load Balancing</h3>
+              <p>Route traffic intelligently across multiple regions with our proprietary AI-driven edge network.</p>
+              <div className="bento-visual map-visual">
+                 <div className="node n1"></div>
+                 <div className="node n2"></div>
+                 <div className="node n3"></div>
+                 <svg className="connections" width="100%" height="100%"><path d="M50 120 Q 150 50 250 80" stroke="var(--primary)" strokeWidth="2" fill="none" strokeDasharray="5,5" className="animated-path"/></svg>
+              </div>
+            </div>
           </div>
           
-          <div className="card">
-            <div className="card-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          <div className="bento-item tall-feature">
+            <div className="bento-content">
+              <h3>Real-time Metrics</h3>
+              <p>Sub-millisecond telemetry data streamed directly to your dashboard.</p>
+              <div className="chart-bars">
+                <div className="bar" style={{height: '60%'}}></div>
+                <div className="bar" style={{height: '80%'}}></div>
+                <div className="bar" style={{height: '40%'}}></div>
+                <div className="bar" style={{height: '100%'}}></div>
+                <div className="bar" style={{height: '70%'}}></div>
+              </div>
             </div>
-            <h3>Real-time Monitoring</h3>
-            <p>Keep a pulse on your application's health with our low-latency metrics collection and customizable alerting rules.</p>
           </div>
 
-          <div className="card">
-            <div className="card-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+          <div className="bento-item wide-feature">
+            <div className="bento-content">
+              <h3>Zero-Trust Security</h3>
+              <p>Military-grade encryption and automated compliance auditing for every single deployment.</p>
             </div>
-            <h3>Cost Optimized</h3>
-            <p>Automatically scale your resources based on actual usage patterns, reducing waste and minimizing your cloud bill.</p>
+          </div>
+
+          <div className="bento-item small-feature">
+             <div className="bento-content">
+              <h3>Auto-scaling</h3>
+              <p>Scale from zero to millions instantly.</p>
+            </div>
           </div>
         </section>
       </div>
-    </>
+    </div>
   );
 }
 
